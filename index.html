@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Execution Visualizer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="control-toolbar">
+            <div class="toolbar-section">
+                <h1>JavaScript Execution Visualizer</h1>
+            </div>
+            <div class="toolbar-section">
+                <div class="control-group">
+                    <button id="resetBtn" class="btn btn-reset">🔄 Reset</button>
+                    <button id="stepBackwardBtn" class="btn btn-step" disabled>⏪ Step Back</button>
+                    <button id="stepForwardBtn" class="btn btn-step">⏩ Step Forward</button>
+                    <button id="playBtn" class="btn btn-play">▶ Play</button>
+                    <button id="pauseBtn" class="btn btn-pause" disabled>⏸ Pause</button>
+                </div>
+                <div class="speed-control">
+                    <label>Speed:</label>
+                    <input type="range" id="speedSlider" min="1" max="10" value="5">
+                    <span id="speedValue" class="speed-value">5</span>
+                </div>
+            </div>
+        </header>
+
+        <div id="stepInfo" class="step-info">
+            <span class="step-info-idle">Press ▶ Play or ⏩ Step Forward to begin</span>
+        </div>
+
+        <div class="main-content">
+            <!-- Code Editor Section -->
+            <div class="code-panel">
+                <div class="code-editor">
+                    <div class="panel-header">
+                        <h3><span class="panel-icon">📝</span> JavaScript Code</h3>
+                    </div>
+                    <div class="code-container">
+                        <div class="line-numbers" id="lineNumbers"></div>
+                        <pre class="code-content" id="codeContent"></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visualization Panels -->
+            <div class="visualization-panels">
+                <!-- Top Row: Call Stack and Heap -->
+                <div class="visualization-row">
+                    <div class="panel call-stack-panel">
+                        <div class="panel-header call-stack-header">
+                            <h3><span class="panel-icon">📚</span> Call Stack</h3>
+                        </div>
+                        <div class="panel-content">
+                            <div class="call-stack" id="callStack">
+                                <div class="stack-empty">Empty</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel heap-panel">
+                        <div class="panel-header heap-header">
+                            <h3><span class="panel-icon">🗃️</span> Heap (Variables & Objects)</h3>
+                        </div>
+                        <div class="panel-content">
+                            <div class="heap" id="heap">
+                                <div class="heap-empty">No variables</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Middle Row: Event Loop -->
+                <div class="visualization-row">
+                    <div class="panel event-loop-panel">
+                        <div class="panel-header event-loop-header">
+                            <h3><span class="panel-icon">🔄</span> Event Loop</h3>
+                        </div>
+                        <div class="panel-content">
+                            <div class="event-loop" id="eventLoop">
+                                <div class="loop-indicator"></div>
+                                <span class="loop-status">Idle</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Row: Task Queues -->
+                <div class="visualization-row">
+                    <div class="panel microtask-panel">
+                        <div class="panel-header microtask-header">
+                            <h3><span class="panel-icon">⚡</span> Microtask Queue</h3>
+                        </div>
+                        <div class="panel-content">
+                            <div class="task-queue microtask-queue" id="microtaskQueue">
+                                <div class="queue-empty">Empty</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel macrotask-panel">
+                        <div class="panel-header macrotask-header">
+                            <h3><span class="panel-icon">📦</span> Macrotask Queue</h3>
+                        </div>
+                        <div class="panel-content">
+                            <div class="task-queue macrotask-queue" id="macrotaskQueue">
+                                <div class="queue-empty">Empty</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Console Output at Bottom -->
+        <div class="console-panel">
+            <div class="panel-header console-header">
+                <h3><span class="panel-icon">💻</span> Console Output</h3>
+            </div>
+            <div class="panel-content">
+                <div class="console-output" id="consoleOutput">
+                    <div class="console-empty">No output yet...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
